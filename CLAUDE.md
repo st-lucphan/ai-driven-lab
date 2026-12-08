@@ -1,0 +1,22 @@
+# Task Manager
+Next.js 15 (App Router) + TypeScript strict + Zod + Vitest + Testing Library.
+Runtime: Node 18 — do not use APIs that need Node 19+ (import them from node modules instead).
+
+## Commands
+- Package manager: pnpm only (never npm or yarn).
+- `pnpm dev` · `pnpm test` · `pnpm lint` · `pnpm build` · `pnpm add <pkg>`
+- Run `pnpm lint && pnpm test` before saying a task is done.
+
+## Layout
+- `src/app/` pages · `src/app/api/` route handlers
+- `src/components/` UI components (one folder per component)
+- `src/lib/` logic + Zod schemas · tests next to the file (`*.test.ts(x)`)
+
+## Code style
+- No `any`, no `console.log`, use the `@/` alias.
+- Server Components by default; `"use client"` only for state or events.
+
+## Rules by area
+- Components → `.claude/rules/components.md`
+- Tests → `.claude/rules/testing.md`
+- API → `.claude/rules/api.md`
