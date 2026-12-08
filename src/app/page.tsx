@@ -1,3 +1,4 @@
+import { AddTaskForm } from "@/components/AddTaskForm/AddTaskForm";
 import { TaskList } from "@/components/TaskList/TaskList";
 import { listTasks } from "@/lib/tasks";
 
@@ -8,6 +9,7 @@ export default async function Home() {
   return (
     <main>
       <h1>Task Manager</h1>
+      <AddTaskForm />
       <TaskList tasks={tasks} />
     </main>
   );

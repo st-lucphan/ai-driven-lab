@@ -5,6 +5,7 @@ import Home from "./page";
 
 const { listTasks } = vi.hoisted(() => ({ listTasks: vi.fn<() => Promise<Task[]>>() }));
 vi.mock("@/lib/tasks", () => ({ listTasks }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
 async function renderHome() {
   render(await Home());
@@ -19,6 +20,13 @@ describe("Home page", () => {
     listTasks.mockResolvedValue([]);
     await renderHome();
     expect(screen.getByRole("heading", { level: 1, name: "Task Manager" })).toBeInTheDocument();
+  });
+
+  it("shows the add task form", async () => {
+    listTasks.mockResolvedValue([]);
+    await renderHome();
+    expect(screen.getByLabelText("Title")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add task" })).toBeInTheDocument();
   });
 
   it("shows an empty message when there are no tasks", async () => {

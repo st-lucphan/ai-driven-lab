@@ -23,7 +23,7 @@ describe("TaskList", () => {
   it("shows the empty state with a hint and no list when there are no tasks", () => {
     render(<TaskList tasks={[]} />);
     expect(screen.getByRole("heading", { name: /no tasks yet/i })).toBeInTheDocument();
-    expect(screen.getByText(/\/api\/tasks/)).toBeInTheDocument();
+    expect(screen.getByText(/use the form above/i)).toBeInTheDocument();
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });
 });

@@ -9,15 +9,7 @@ export type TaskListProps = {
 export function TaskList({ tasks }: TaskListProps) {
   if (tasks.length === 0) {
     return (
-      <EmptyState
-        message="No tasks yet"
-        hint={
-          <>
-            Add one by sending a <code>POST</code> request to <code>/api/tasks</code> with a{" "}
-            <code>title</code>.
-          </>
-        }
-      />
+      <EmptyState message="No tasks yet" hint="Use the form above to add your first task." />
     );
   }
 
