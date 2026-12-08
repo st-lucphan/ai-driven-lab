@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import styles from "./EmptyState.module.css";
 
 export type EmptyStateProps = {
   message: string;
@@ -7,9 +8,9 @@ export type EmptyStateProps = {
 
 export function EmptyState({ message, hint }: EmptyStateProps) {
   return (
-    <section>
-      <h2>{message}</h2>
-      {hint ? <p>{hint}</p> : null}
+    <section className={styles.root}>
+      <h2 className={styles.message}>{message}</h2>
+      {hint ? <p className={styles.hint}>{hint}</p> : null}
     </section>
   );
 }
