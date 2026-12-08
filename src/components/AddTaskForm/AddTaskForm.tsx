@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import styles from "./AddTaskForm.module.css";
 
 const GENERIC_ERROR = "Could not add the task. Please try again.";
 
@@ -53,22 +54,29 @@ export function AddTaskForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor={inputId}>Title</label>{" "}
-      <input
-        id={inputId}
-        name="title"
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
-        maxLength={200}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-      />{" "}
-      <button type="submit" disabled={submitting}>
-        {submitting ? "Adding…" : "Add task"}
-      </button>
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <label className={styles.label} htmlFor={inputId}>
+        Title
+      </label>
+      <div className={styles.row}>
+        <input
+          id={inputId}
+          className={styles.input}
+          name="title"
+          placeholder="What needs to be done?"
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+          maxLength={200}
+          autoComplete="off"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+        />
+        <button className={styles.button} type="submit" disabled={submitting}>
+          {submitting ? "Adding…" : "Add task"}
+        </button>
+      </div>
       {error ? (
-        <p id={errorId} role="alert">
+        <p id={errorId} className={styles.error} role="alert">
           {error}
         </p>
       ) : null}
