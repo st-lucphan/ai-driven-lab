@@ -20,3 +20,4 @@ Runtime: Node 18 — do not use APIs that need Node 19+ (import them from node m
 - Components → `.claude/rules/components.md`
 - Tests → `.claude/rules/testing.md`
 - API → `.claude/rules/api.md`
+- Styling → `.claude/rules/styling.md`
