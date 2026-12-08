@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { TaskItem } from "@/components/TaskItem/TaskItem";
 import type { Task } from "@/lib/tasks";
 
@@ -7,7 +8,17 @@ export type TaskListProps = {
 
 export function TaskList({ tasks }: TaskListProps) {
   if (tasks.length === 0) {
-    return <p>No tasks yet. POST to /api/tasks to add one.</p>;
+    return (
+      <EmptyState
+        message="No tasks yet"
+        hint={
+          <>
+            Add one by sending a <code>POST</code> request to <code>/api/tasks</code> with a{" "}
+            <code>title</code>.
+          </>
+        }
+      />
+    );
   }
 
   return (
