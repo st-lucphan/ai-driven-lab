@@ -53,16 +53,41 @@ describe("AddTaskForm", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
-  it("disables the button while the request is in flight", async () => {
+  it("disables the button and shows Saving… while the request is in flight", async () => {
     let resolve: (response: Response) => void = () => {};
     fetchMock.mockReturnValue(new Promise<Response>((r) => (resolve = r)));
     render(<AddTaskForm />);
 
     submitTitle("Write tests");
 
-    expect(await screen.findByRole("button", { name: /adding/i })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: "Saving…" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Add task" })).not.toBeInTheDocument();
     resolve(jsonResponse({ data: {} }, 201));
     expect(await screen.findByRole("button", { name: "Add task" })).toBeEnabled();
+  });
+
+  it("does not send a second request while saving", async () => {
+    let resolve: (response: Response) => void = () => {};
+    fetchMock.mockReturnValue(new Promise<Response>((r) => (resolve = r)));
+    render(<AddTaskForm />);
+
+    submitTitle("Write tests");
+    const saving = await screen.findByRole("button", { name: "Saving…" });
+    fireEvent.click(saving);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    resolve(jsonResponse({ data: {} }, 201));
+    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
+  });
+
+  it("re-enables the button with its normal label after an error", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ error: "Title is required" }, 400));
+    render(<AddTaskForm />);
+
+    submitTitle("   ");
+
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add task" })).toBeEnabled();
   });
 
   it("shows the API error message on 400 and keeps the input", async () => {
