@@ -72,7 +72,7 @@ export function AddTaskForm() {
           aria-describedby={error ? errorId : undefined}
         />
         <button className={styles.button} type="submit" disabled={submitting}>
-          {submitting ? "Adding…" : "Add task"}
+          {submitting ? "Saving…" : "Add task"}
         </button>
       </div>
       {error ? (
