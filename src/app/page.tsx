@@ -1,4 +1,5 @@
 import { AddTaskForm } from "@/components/AddTaskForm/AddTaskForm";
+import { TaskCount } from "@/components/TaskCount/TaskCount";
 import { TaskList } from "@/components/TaskList/TaskList";
 import { listTasks } from "@/lib/tasks";
 import styles from "./page.module.css";
@@ -9,7 +10,10 @@ export default async function Home() {
   const tasks = await listTasks();
   return (
     <main className={styles.main}>
-      <h1 className={styles.title}>Task Manager</h1>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Task Manager</h1>
+        <TaskCount count={tasks.length} />
+      </header>
       <AddTaskForm />
       <TaskList tasks={tasks} />
     </main>

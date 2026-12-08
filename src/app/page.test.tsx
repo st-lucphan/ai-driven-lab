@@ -22,6 +22,24 @@ describe("Home page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Task Manager" })).toBeInTheDocument();
   });
 
+  it("shows the total number of tasks next to the heading", async () => {
+    listTasks.mockResolvedValue([
+      { id: "1", title: "Write tests", done: false, createdAt: "2026-12-08T00:00:00.000Z" },
+      { id: "2", title: "Ship it", done: true, createdAt: "2026-12-08T00:00:00.000Z" },
+    ]);
+    await renderHome();
+    const heading = screen.getByRole("heading", { level: 1, name: "Task Manager" });
+    const count = screen.getByRole("status");
+    expect(count).toHaveTextContent("2 tasks");
+    expect(heading.parentElement).toContainElement(count);
+  });
+
+  it("shows zero tasks when there are none", async () => {
+    listTasks.mockResolvedValue([]);
+    await renderHome();
+    expect(screen.getByRole("status")).toHaveTextContent("0 tasks");
+  });
+
   it("shows the add task form", async () => {
     listTasks.mockResolvedValue([]);
     await renderHome();
