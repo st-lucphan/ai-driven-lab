@@ -4,7 +4,7 @@
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "postCreateCommand": "corepack enable && pnpm install --frozen-lockfile && curl -fsSL https://claude.ai/install.sh | bash",
+  "postCreateCommand": "pnpm install --frozen-lockfile && curl -fsSL https://claude.ai/install.sh | bash",
   "remoteEnv": {
     "PATH": "${containerEnv:PATH}:/home/node/.local/bin"
   },
