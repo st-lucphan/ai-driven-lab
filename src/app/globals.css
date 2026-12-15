@@ -50,8 +50,9 @@
   --content-width: 40rem;
 }
 
+/* Dark tokens: follow the system unless the user picked a theme (data-theme set by ThemeToggle). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-bg: #0b0d12;
     --color-surface: #151821;
     --color-surface-muted: #1b1f2a;
@@ -69,6 +70,25 @@
 
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   }
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #0b0d12;
+  --color-surface: #151821;
+  --color-surface-muted: #1b1f2a;
+  --color-text: #e5e7eb;
+  --color-text-muted: #9ca3af;
+  --color-border: #262b37;
+  --color-border-strong: #343a48;
+  --color-accent: #818cf8;
+  --color-accent-hover: #a5b4fc;
+  --color-accent-contrast: #0b0d12;
+  --color-danger: #fca5a5;
+  --color-danger-bg: #2a1215;
+  --color-danger-border: #5b1f24;
+  --color-focus: #a5b4fc;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
 }
 
 /* Base styles */
@@ -114,4 +134,12 @@ code {
   * {
     transition: none !important;
   }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
