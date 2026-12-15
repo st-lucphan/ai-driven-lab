@@ -5,7 +5,7 @@ Runtime: Node 18 — do not use APIs that need Node 19+ (import them from node m
 ## Commands
 - Package manager: pnpm only (never npm or yarn).
 - `pnpm dev` · `pnpm test` · `pnpm lint` · `pnpm build` · `pnpm add <pkg>`
-- Run `pnpm lint && pnpm test` before saying a task is done.
+- Run `pnpm lint && pnpm exec tsc --noEmit && pnpm test` before saying a task is done.
 
 ## Layout
 - `src/app/` pages · `src/app/api/` route handlers
