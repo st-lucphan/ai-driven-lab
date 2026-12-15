@@ -1,9 +1,11 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { Toast } from "@/components/Toast/Toast";
 import styles from "./AddTaskForm.module.css";
 
+const TOAST_DURATION_MS = 3000;
 const GENERIC_ERROR = "Could not add the task. Please try again.";
 
 async function readErrorMessage(response: Response): Promise<string | null> {
@@ -25,6 +27,16 @@ export function AddTaskForm() {
   const [title, setTitle] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
+
+  function showToast(message: string) {
+    clearTimeout(toastTimer.current);
+    setToast(message);
+    toastTimer.current = setTimeout(() => setToast(null), TOAST_DURATION_MS);
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,6 +52,7 @@ export function AddTaskForm() {
 
       if (response.ok) {
         setTitle("");
+        showToast("Task created");
         router.refresh();
         return;
       }
@@ -80,6 +93,7 @@ export function AddTaskForm() {
           {error}
         </p>
       ) : null}
+      {toast ? <Toast message={toast} /> : null}
     </form>
   );
 }

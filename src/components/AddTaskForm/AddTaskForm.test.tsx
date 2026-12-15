@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AddTaskForm } from "./AddTaskForm";
 
@@ -133,5 +133,38 @@ describe("AddTaskForm", () => {
     submitTitle("Write tests");
     await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+  it("shows a Task created toast that disappears after 3 seconds", async () => {
+    vi.useFakeTimers();
+    try {
+      fetchMock.mockResolvedValue(jsonResponse({ data: {} }, 201));
+      render(<AddTaskForm />);
+
+      submitTitle("Write tests");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(screen.getByRole("status")).toHaveTextContent("Task created");
+
+      act(() => {
+        vi.advanceTimersByTime(2999);
+      });
+      expect(screen.getByRole("status")).toBeInTheDocument();
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not show the toast when adding fails", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ error: "Title is required" }, 400));
+    render(<AddTaskForm />);
+
+    submitTitle("   ");
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });
