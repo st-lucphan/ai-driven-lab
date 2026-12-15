@@ -167,4 +167,23 @@ describe("AddTaskForm", () => {
     expect(await screen.findByRole("alert")).toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
+
+  it("shows a live character counter under the title input", () => {
+    render(<AddTaskForm />);
+    expect(screen.getByText("0/200")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Write tests" } });
+    expect(screen.getByText("11/200")).toBeInTheDocument();
+    expect(screen.getByLabelText("Title")).toHaveAccessibleDescription("11/200");
+  });
+
+  it("resets the counter after a task is added", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ data: {} }, 201));
+    render(<AddTaskForm />);
+
+    submitTitle("Write tests");
+
+    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
+    expect(screen.getByText("0/200")).toBeInTheDocument();
+  });
 });

@@ -6,6 +6,7 @@ import { Toast } from "@/components/Toast/Toast";
 import styles from "./AddTaskForm.module.css";
 
 const TOAST_DURATION_MS = 3000;
+const MAX_TITLE_LENGTH = 200;
 const GENERIC_ERROR = "Could not add the task. Please try again.";
 
 async function readErrorMessage(response: Response): Promise<string | null> {
@@ -24,6 +25,7 @@ export function AddTaskForm() {
   const router = useRouter();
   const inputId = useId();
   const errorId = useId();
+  const counterId = useId();
   const [title, setTitle] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -79,15 +81,18 @@ export function AddTaskForm() {
           placeholder="What needs to be done?"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          maxLength={200}
+          maxLength={MAX_TITLE_LENGTH}
           autoComplete="off"
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
+          aria-describedby={error ? `${counterId} ${errorId}` : counterId}
         />
         <button className={styles.button} type="submit" disabled={submitting}>
           {submitting ? "Saving…" : "Add task"}
         </button>
       </div>
+      <p id={counterId} className={styles.counter}>
+        {title.length}/{MAX_TITLE_LENGTH}
+      </p>
       {error ? (
         <p id={errorId} className={styles.error} role="alert">
           {error}
