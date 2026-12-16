@@ -2,12 +2,14 @@ import styles from "./TaskCount.module.css";
 
 export type TaskCountProps = {
   count: number;
+  total?: number;
 };
 
-export function TaskCount({ count }: TaskCountProps) {
+export function TaskCount({ count, total = count }: TaskCountProps) {
+  const noun = total === 1 ? "task" : "tasks";
   return (
     <span className={styles.badge} role="status">
-      {count} {count === 1 ? "task" : "tasks"}
+      {count === total ? `${count} ${noun}` : `${count} of ${total} ${noun}`}
     </span>
   );
 }
