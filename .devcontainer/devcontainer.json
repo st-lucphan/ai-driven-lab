@@ -1,10 +1,12 @@
 {
   "name": "ai-driven-lab",
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=${localWorkspaceFolder}/..,type=bind",
+  "workspaceFolder": "${localWorkspaceFolder}",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:1-18-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "postCreateCommand": "sudo chown node node_modules .next /home/node/.pnpm-store && pnpm config set store-dir /home/node/.pnpm-store && CI=true pnpm install --frozen-lockfile && curl -fsSL https://claude.ai/install.sh | bash",
+  "postCreateCommand": "sudo chown node /home/node/.claude node_modules .next /home/node/.pnpm-store && pnpm config set store-dir /home/node/.pnpm-store && CI=true pnpm install --frozen-lockfile && curl -fsSL https://claude.ai/install.sh | bash",
   "remoteEnv": {
     "PATH": "${containerEnv:PATH}:/home/node/.local/bin"
   },
@@ -12,6 +14,7 @@
   "mounts": [
     "source=ai-driven-lab-node-modules-${devcontainerId},target=${containerWorkspaceFolder}/node_modules,type=volume",
     "source=ai-driven-lab-pnpm-store,target=/home/node/.pnpm-store,type=volume",
+    "source=ai-driven-lab-claude-home,target=/home/node/.claude,type=volume",
     "source=ai-driven-lab-next-${devcontainerId},target=${containerWorkspaceFolder}/.next,type=volume"
   ],
   "customizations": {
