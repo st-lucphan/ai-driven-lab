@@ -1,7 +1,9 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { Task } from "@/lib/tasks";
 import { TaskList } from "./TaskList";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
 const tasks: Task[] = [
   { id: "1", title: "Write tests", done: false, createdAt: "2026-12-08T00:00:00.000Z" },
