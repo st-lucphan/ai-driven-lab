@@ -9,6 +9,20 @@ export const TaskInput = z.object({
 
 export type Task = { id: string; title: string; done: boolean; createdAt: string };
 
+export const TaskStatus = z.enum(["all", "open", "done"]).catch("all");
+
+export type TaskStatus = z.infer<typeof TaskStatus>;
+
+export function parseStatus(value: unknown): TaskStatus {
+  return TaskStatus.parse(value);
+}
+
+export function filterTasks(tasks: Task[], status: TaskStatus): Task[] {
+  if (status === "open") return tasks.filter((task) => !task.done);
+  if (status === "done") return tasks.filter((task) => task.done);
+  return tasks;
+}
+
 const DATA_FILE = path.join(process.cwd(), ".data", "tasks.json");
 
 function dataFile(): string {

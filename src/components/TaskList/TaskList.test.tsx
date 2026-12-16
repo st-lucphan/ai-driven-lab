@@ -26,4 +26,17 @@ describe("TaskList", () => {
     expect(screen.getByText(/use the form above/i)).toBeInTheDocument();
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });
+
+  it("shows a filter-specific message with a link back to all", () => {
+    render(<TaskList tasks={[]} status="open" />);
+    expect(screen.getByRole("heading", { name: "No open tasks" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Show all tasks" })).toHaveAttribute("href", "/");
+    expect(screen.queryByText(/no tasks yet/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+  });
+
+  it("names the done filter in its empty message", () => {
+    render(<TaskList tasks={[]} status="done" />);
+    expect(screen.getByRole("heading", { name: "No done tasks" })).toBeInTheDocument();
+  });
 });
