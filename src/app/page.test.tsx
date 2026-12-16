@@ -8,14 +8,16 @@ vi.mock("@/lib/tasks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/tasks")>()),
   listTasks,
 }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn(), replace: vi.fn() }),
+}));
 
 const twoTasks: Task[] = [
   { id: "1", title: "Write tests", done: false, createdAt: "2026-12-08T00:00:00.000Z" },
   { id: "2", title: "Ship it", done: true, createdAt: "2026-12-08T00:00:00.000Z" },
 ];
 
-async function renderHome(searchParams: { status?: string | string[] } = {}) {
+async function renderHome(searchParams: { status?: string | string[]; q?: string | string[] } = {}) {
   render(await Home({ searchParams: Promise.resolve(searchParams) }));
 }
 
@@ -109,5 +111,44 @@ describe("Home page", () => {
     await renderHome({ status: "done" });
     expect(screen.getByRole("heading", { name: "No done tasks" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Show all tasks" })).toHaveAttribute("href", "/");
+  });
+
+  it("shows an empty search box by default", async () => {
+    listTasks.mockResolvedValue(twoTasks);
+    await renderHome();
+    expect(screen.getByRole("searchbox", { name: "Search tasks" })).toHaveValue("");
+  });
+
+  it("lists only tasks matching the search, ignoring case", async () => {
+    listTasks.mockResolvedValue(twoTasks);
+    await renderHome({ q: "SHIP" });
+    const items = screen.getAllByRole("listitem");
+    expect(items.map((item) => item.textContent)).toEqual(["Ship it"]);
+    expect(screen.getByRole("searchbox", { name: "Search tasks" })).toHaveValue("SHIP");
+    expect(screen.getByRole("link", { name: "Open" })).toHaveAttribute("href", "/?status=open&q=SHIP");
+  });
+
+  it("applies status and search together", async () => {
+    listTasks.mockResolvedValue([
+      ...twoTasks,
+      { id: "3", title: "Ship docs", done: false, createdAt: "2026-12-08T00:00:00.000Z" },
+    ]);
+    await renderHome({ status: "done", q: "ship" });
+    const items = screen.getAllByRole("listitem");
+    expect(items.map((item) => item.textContent)).toEqual(["Ship it"]);
+    expect(screen.getByRole("status")).toHaveTextContent("1 of 3 tasks");
+  });
+
+  it("shows a no-match empty state for a search", async () => {
+    listTasks.mockResolvedValue(twoTasks);
+    await renderHome({ q: "foo" });
+    expect(screen.getByRole("heading", { name: 'No tasks match "foo"' })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Clear search" })).toHaveAttribute("href", "/");
+  });
+
+  it("treats a repeated q param as no search", async () => {
+    listTasks.mockResolvedValue(twoTasks);
+    await renderHome({ q: ["a", "b"] });
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
   });
 });

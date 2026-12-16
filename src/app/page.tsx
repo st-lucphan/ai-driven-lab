@@ -1,21 +1,24 @@
 import { AddTaskForm } from "@/components/AddTaskForm/AddTaskForm";
+import { SearchBox } from "@/components/SearchBox/SearchBox";
 import { StatusTabs } from "@/components/StatusTabs/StatusTabs";
 import { TaskCount } from "@/components/TaskCount/TaskCount";
 import { TaskList } from "@/components/TaskList/TaskList";
 import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
-import { filterTasks, listTasks, parseStatus } from "@/lib/tasks";
+import { filterTasks, listTasks, parseQuery, parseStatus, searchTasks } from "@/lib/tasks";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
 
 type HomeProps = {
-  searchParams: Promise<{ status?: string | string[] }>;
+  searchParams: Promise<{ status?: string | string[]; q?: string | string[] }>;
 };
 
 export default async function Home({ searchParams }: HomeProps) {
-  const status = parseStatus((await searchParams).status);
+  const params = await searchParams;
+  const status = parseStatus(params.status);
+  const query = parseQuery(params.q);
   const tasks = await listTasks();
-  const visible = filterTasks(tasks, status);
+  const visible = searchTasks(filterTasks(tasks, status), query);
   return (
     <main className={styles.main}>
       <header className={styles.header}>
@@ -24,8 +27,9 @@ export default async function Home({ searchParams }: HomeProps) {
         <ThemeToggle />
       </header>
       <AddTaskForm />
-      <StatusTabs active={status} />
-      <TaskList tasks={visible} status={status} />
+      <SearchBox key={query} defaultValue={query} status={status} />
+      <StatusTabs active={status} query={query} />
+      <TaskList tasks={visible} status={status} query={query} />
     </main>
   );
 }

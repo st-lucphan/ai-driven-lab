@@ -39,4 +39,21 @@ describe("TaskList", () => {
     render(<TaskList tasks={[]} status="done" />);
     expect(screen.getByRole("heading", { name: "No done tasks" })).toBeInTheDocument();
   });
+
+  it("shows a no-match message with a clear search link", () => {
+    render(<TaskList tasks={[]} query="foo" />);
+    expect(screen.getByRole("heading", { name: 'No tasks match "foo"' })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Clear search" })).toHaveAttribute("href", "/");
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+  });
+
+  it("keeps the status filter in the clear search link", () => {
+    render(<TaskList tasks={[]} status="open" query="foo" />);
+    expect(screen.getByRole("heading", { name: 'No tasks match "foo"' })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Clear search" })).toHaveAttribute(
+      "href",
+      "/?status=open",
+    );
+    expect(screen.queryByRole("heading", { name: "No open tasks" })).not.toBeInTheDocument();
+  });
 });

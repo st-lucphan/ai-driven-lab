@@ -30,4 +30,11 @@ describe("StatusTabs", () => {
     expect(screen.getByRole("link", { name: "All" })).not.toHaveAttribute("aria-current");
     expect(screen.getByRole("link", { name: "Open" })).not.toHaveAttribute("aria-current");
   });
+
+  it("keeps the search query in each tab link", () => {
+    render(<StatusTabs active="all" query="foo" />);
+    expect(screen.getByRole("link", { name: "All" })).toHaveAttribute("href", "/?q=foo");
+    expect(screen.getByRole("link", { name: "Open" })).toHaveAttribute("href", "/?status=open&q=foo");
+    expect(screen.getByRole("link", { name: "Done" })).toHaveAttribute("href", "/?status=done&q=foo");
+  });
 });

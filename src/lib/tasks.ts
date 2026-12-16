@@ -2,26 +2,13 @@ import { randomUUID } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 import { z } from "zod";
+import type { Task } from "@/lib/taskFilters";
 
 export const TaskInput = z.object({
   title: z.string().trim().min(1, "Title is required").max(200),
 });
 
-export type Task = { id: string; title: string; done: boolean; createdAt: string };
-
-export const TaskStatus = z.enum(["all", "open", "done"]).catch("all");
-
-export type TaskStatus = z.infer<typeof TaskStatus>;
-
-export function parseStatus(value: unknown): TaskStatus {
-  return TaskStatus.parse(value);
-}
-
-export function filterTasks(tasks: Task[], status: TaskStatus): Task[] {
-  if (status === "open") return tasks.filter((task) => !task.done);
-  if (status === "done") return tasks.filter((task) => task.done);
-  return tasks;
-}
+export * from "@/lib/taskFilters";
 
 const DATA_FILE = path.join(process.cwd(), ".data", "tasks.json");
 
