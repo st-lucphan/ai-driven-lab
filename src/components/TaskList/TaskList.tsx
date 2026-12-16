@@ -1,16 +1,25 @@
 import Link from "next/link";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { TaskItem } from "@/components/TaskItem/TaskItem";
-import type { Task, TaskStatus } from "@/lib/tasks";
+import { tasksHref, type Task, type TaskStatus } from "@/lib/tasks";
 import styles from "./TaskList.module.css";
 
 export type TaskListProps = {
   tasks: Task[];
   status?: TaskStatus;
+  query?: string;
 };
 
-export function TaskList({ tasks, status = "all" }: TaskListProps) {
+export function TaskList({ tasks, status = "all", query = "" }: TaskListProps) {
   if (tasks.length === 0) {
+    if (query !== "") {
+      return (
+        <EmptyState
+          message={`No tasks match "${query}"`}
+          hint={<Link href={tasksHref({ status })}>Clear search</Link>}
+        />
+      );
+    }
     if (status !== "all") {
       return <EmptyState message={`No ${status} tasks`} hint={<Link href="/">Show all tasks</Link>} />;
     }
