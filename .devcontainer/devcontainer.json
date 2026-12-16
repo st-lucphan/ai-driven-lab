@@ -8,7 +8,8 @@
   },
   "postCreateCommand": "sudo chown node /home/node/.claude node_modules .next /home/node/.pnpm-store && pnpm config set store-dir /home/node/.pnpm-store && CI=true pnpm install --frozen-lockfile && curl -fsSL https://claude.ai/install.sh | bash",
   "remoteEnv": {
-    "PATH": "${containerEnv:PATH}:/home/node/.local/bin"
+    "PATH": "${containerEnv:PATH}:/home/node/.local/bin",
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude"
   },
   "forwardPorts": [3000],
   "mounts": [
