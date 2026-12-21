@@ -56,3 +56,9 @@
   border: 1px solid var(--color-danger-border);
   border-radius: var(--radius-sm);
 }
+
+.due {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

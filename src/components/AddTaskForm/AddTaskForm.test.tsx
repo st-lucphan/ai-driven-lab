@@ -53,6 +53,31 @@ describe("AddTaskForm", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("sends the due date when chosen and clears it after adding", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ data: {} }, 201));
+    render(<AddTaskForm />);
+
+    fireEvent.change(screen.getByLabelText("Due date (optional)"), { target: { value: "2026-12-25" } });
+    submitTitle("Write tests");
+
+    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/tasks",
+      expect.objectContaining({ body: JSON.stringify({ title: "Write tests", dueDate: "2026-12-25" }) }),
+    );
+    expect(screen.getByLabelText("Due date (optional)")).toHaveValue("");
+  });
+
+  it("omits the due date when empty", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ data: {} }, 201));
+    render(<AddTaskForm />);
+
+    submitTitle("Write tests");
+
+    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toEqual({ title: "Write tests" });
+  });
+
   it("disables the button and shows Saving… while the request is in flight", async () => {
     let resolve: (response: Response) => void = () => {};
     fetchMock.mockReturnValue(new Promise<Response>((r) => (resolve = r)));

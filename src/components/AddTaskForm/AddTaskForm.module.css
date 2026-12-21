@@ -87,3 +87,8 @@
   font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
 }
+
+.date {
+  flex: none;
+  align-self: flex-start;
+}

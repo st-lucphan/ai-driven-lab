@@ -1,7 +1,7 @@
 // Pure task filtering and URL helpers: no Node APIs, safe to import from Client Components.
 import { z } from "zod";
 
-export type Task = { id: string; title: string; done: boolean; createdAt: string };
+export type Task = { id: string; title: string; done: boolean; createdAt: string; dueDate?: string };
 
 export const TaskStatus = z.enum(["all", "open", "done"]).catch("all");
 

@@ -26,7 +26,9 @@ export function AddTaskForm() {
   const inputId = useId();
   const errorId = useId();
   const counterId = useId();
+  const dueId = useId();
   const [title, setTitle] = useState("");
+  const [dueDate, setDueDate] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -49,11 +51,12 @@ export function AddTaskForm() {
       const response = await fetch("/api/tasks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title }),
+        body: JSON.stringify(dueDate === "" ? { title } : { title, dueDate }),
       });
 
       if (response.ok) {
         setTitle("");
+        setDueDate("");
         showToast("Task created");
         router.refresh();
         return;
@@ -93,6 +96,17 @@ export function AddTaskForm() {
       <p id={counterId} className={styles.counter}>
         {title.length}/{MAX_TITLE_LENGTH}
       </p>
+      <label className={styles.label} htmlFor={dueId}>
+        Due date (optional)
+      </label>
+      <input
+        id={dueId}
+        className={`${styles.input} ${styles.date}`}
+        type="date"
+        name="dueDate"
+        value={dueDate}
+        onChange={(event) => setDueDate(event.target.value)}
+      />
       {error ? (
         <p id={errorId} className={styles.error} role="alert">
           {error}

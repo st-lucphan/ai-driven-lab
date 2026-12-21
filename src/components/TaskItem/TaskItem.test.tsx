@@ -46,6 +46,17 @@ describe("TaskItem", () => {
     expect(screen.getByRole("listitem")).toHaveTextContent("Write tests");
   });
 
+  it("shows the due date", () => {
+    renderInList(<TaskItem task={{ ...task, dueDate: "2026-12-25" }} />);
+    expect(screen.getByText("Due 25 Dec")).toBeInTheDocument();
+    expect(checkbox()).toBeInTheDocument();
+  });
+
+  it("shows no due date when absent", () => {
+    renderInList(<TaskItem task={task} />);
+    expect(screen.queryByText(/^Due /)).not.toBeInTheDocument();
+  });
+
   it("renders a checkbox labelled with the title, unchecked when open", () => {
     renderInList(<TaskItem task={task} />);
     expect(checkbox()).not.toBeChecked();

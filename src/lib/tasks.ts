@@ -2,10 +2,12 @@ import { randomUUID } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 import { z } from "zod";
+import { DueDate } from "@/lib/dueDate";
 import type { Task } from "@/lib/taskFilters";
 
 export const TaskInput = z.object({
   title: z.string().trim().min(1, "Title is required").max(200),
+  dueDate: DueDate.optional(),
 });
 
 export const TaskPatch = z.object({ done: z.boolean() }).strict();
@@ -33,12 +35,13 @@ async function saveTasks(tasks: Task[]): Promise<void> {
 }
 
 export async function createTask(input: unknown): Promise<Task> {
-  const { title } = TaskInput.parse(input);
+  const { title, dueDate } = TaskInput.parse(input);
   const task: Task = {
     id: randomUUID(),
     title,
     done: false,
     createdAt: new Date().toISOString(),
+    ...(dueDate !== undefined ? { dueDate } : {}),
   };
   await saveTasks([...(await listTasks()), task]);
   return task;
