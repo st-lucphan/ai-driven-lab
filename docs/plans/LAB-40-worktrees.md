@@ -1,6 +1,6 @@
 # Plan: LAB-40 — Git worktrees on macOS host and in Dev Containers
 
-Status: Approved (by user, 2026-12-16)
+Status: Superseded by LAB-43 (docs/plans/LAB-43-worktrees-claude-way.md) — scripts/wt-*.sh were removed.
 
 ## Context
 One task = one worktree = one branch = one session. Worktrees must work on the host and in Dev Containers, so `~/lab` is mounted at the same absolute path in the container (git worktree paths then match). Each worktree gets its own dev port.
