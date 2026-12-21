@@ -5,11 +5,15 @@ import { EmptyState } from "./EmptyState";
 describe("EmptyState", () => {
   it("shows the message as a heading", () => {
     render(<EmptyState message="No tasks yet" />);
-    expect(screen.getByRole("heading", { name: "No tasks yet" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "No tasks yet" }),
+    ).toBeInTheDocument();
   });
 
   it("shows the hint below the message", () => {
-    render(<EmptyState message="No tasks yet" hint="Add one to get started." />);
+    render(
+      <EmptyState message="No tasks yet" hint="Add one to get started." />,
+    );
     expect(screen.getByText("Add one to get started.")).toBeInTheDocument();
   });
 

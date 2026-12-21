@@ -1,4 +1,10 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Task } from "@/lib/taskFilters";
 import { TaskItem } from "./TaskItem";
@@ -68,12 +74,16 @@ describe("TaskItem", () => {
     });
 
     it("does not show Overdue when due today", () => {
-      renderInList(<TaskItem task={{ ...task, dueDate: today }} today={today} />);
+      renderInList(
+        <TaskItem task={{ ...task, dueDate: today }} today={today} />,
+      );
       expect(screen.queryByText("Overdue")).not.toBeInTheDocument();
     });
 
     it("does not show Overdue when done", () => {
-      renderInList(<TaskItem task={{ ...overdue, done: true }} today={today} />);
+      renderInList(
+        <TaskItem task={{ ...overdue, done: true }} today={today} />,
+      );
       expect(screen.queryByText("Overdue")).not.toBeInTheDocument();
     });
 
@@ -83,10 +93,14 @@ describe("TaskItem", () => {
     });
 
     it("removes the Overdue label once the task is checked", async () => {
-      fetchMock.mockResolvedValue(jsonResponse({ data: { ...overdue, done: true } }, 200));
+      fetchMock.mockResolvedValue(
+        jsonResponse({ data: { ...overdue, done: true } }, 200),
+      );
       renderInList(<TaskItem task={overdue} today={today} />);
       fireEvent.click(checkbox());
-      await waitFor(() => expect(screen.queryByText("Overdue")).not.toBeInTheDocument());
+      await waitFor(() =>
+        expect(screen.queryByText("Overdue")).not.toBeInTheDocument(),
+      );
     });
   });
 
@@ -103,7 +117,9 @@ describe("TaskItem", () => {
   });
 
   it("marks the task done and refreshes the page", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ data: { ...task, done: true } }, 200));
+    fetchMock.mockResolvedValue(
+      jsonResponse({ data: { ...task, done: true } }, 200),
+    );
     renderInList(<TaskItem task={task} />);
     fireEvent.click(checkbox());
 
@@ -138,7 +154,9 @@ describe("TaskItem", () => {
 
     expect(checkbox()).toBeDisabled();
     expect(checkbox()).toBeChecked();
-    await act(async () => resolve(jsonResponse({ data: { ...task, done: true } }, 200)));
+    await act(async () =>
+      resolve(jsonResponse({ data: { ...task, done: true } }, 200)),
+    );
     expect(checkbox()).toBeEnabled();
   });
 

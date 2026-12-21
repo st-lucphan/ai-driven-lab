@@ -41,7 +41,8 @@ export function TaskItem({ task, today }: TaskItemProps) {
     }
   }
 
-  const overdue = today !== undefined && isOverdue({ done, dueDate: task.dueDate }, today);
+  const overdue =
+    today !== undefined && isOverdue({ done, dueDate: task.dueDate }, today);
 
   return (
     <li className={styles.item}>
@@ -53,10 +54,18 @@ export function TaskItem({ task, today }: TaskItemProps) {
           disabled={saving}
           onChange={handleChange}
         />
-        <span className={done ? `${styles.title} ${styles.done}` : styles.title}>{task.title}</span>
+        <span
+          className={done ? `${styles.title} ${styles.done}` : styles.title}
+        >
+          {task.title}
+        </span>
       </label>
       {task.dueDate ? (
-        <p className={overdue ? `${styles.due} ${styles.dueOverdue}` : styles.due}>
+        <p
+          className={
+            overdue ? `${styles.due} ${styles.dueOverdue}` : styles.due
+          }
+        >
           Due {formatDueDate(task.dueDate)}
           {overdue ? <span className={styles.badge}>Overdue</span> : null}
         </p>

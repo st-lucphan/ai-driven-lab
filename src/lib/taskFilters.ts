@@ -1,7 +1,13 @@
 // Pure task filtering and URL helpers: no Node APIs, safe to import from Client Components.
 import { z } from "zod";
 
-export type Task = { id: string; title: string; done: boolean; createdAt: string; dueDate?: string };
+export type Task = {
+  id: string;
+  title: string;
+  done: boolean;
+  createdAt: string;
+  dueDate?: string;
+};
 
 export const TaskStatus = z.enum(["all", "open", "done"]).catch("all");
 
@@ -29,7 +35,13 @@ export function searchTasks(tasks: Task[], query: string): Task[] {
   return tasks.filter((task) => task.title.toLowerCase().includes(needle));
 }
 
-export function tasksHref({ status, query = "" }: { status: TaskStatus; query?: string }): string {
+export function tasksHref({
+  status,
+  query = "",
+}: {
+  status: TaskStatus;
+  query?: string;
+}): string {
   const params = new URLSearchParams();
   if (status !== "all") params.set("status", status);
   if (query !== "") params.set("q", query);

@@ -11,7 +11,12 @@ export type TaskListProps = {
   today?: string;
 };
 
-export function TaskList({ tasks, status = "all", query = "", today }: TaskListProps) {
+export function TaskList({
+  tasks,
+  status = "all",
+  query = "",
+  today,
+}: TaskListProps) {
   if (tasks.length === 0) {
     if (query !== "") {
       return (
@@ -22,10 +27,18 @@ export function TaskList({ tasks, status = "all", query = "", today }: TaskListP
       );
     }
     if (status !== "all") {
-      return <EmptyState message={`No ${status} tasks`} hint={<Link href="/">Show all tasks</Link>} />;
+      return (
+        <EmptyState
+          message={`No ${status} tasks`}
+          hint={<Link href="/">Show all tasks</Link>}
+        />
+      );
     }
     return (
-      <EmptyState message="No tasks yet" hint="Use the form above to add your first task." />
+      <EmptyState
+        message="No tasks yet"
+        hint="Use the form above to add your first task."
+      />
     );
   }
 

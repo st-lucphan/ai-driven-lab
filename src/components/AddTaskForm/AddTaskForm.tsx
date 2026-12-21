@@ -12,7 +12,12 @@ const GENERIC_ERROR = "Could not add the task. Please try again.";
 async function readErrorMessage(response: Response): Promise<string | null> {
   try {
     const body: unknown = await response.json();
-    if (typeof body === "object" && body !== null && "error" in body && typeof body.error === "string") {
+    if (
+      typeof body === "object" &&
+      body !== null &&
+      "error" in body &&
+      typeof body.error === "string"
+    ) {
       return body.error;
     }
   } catch {
@@ -32,7 +37,9 @@ export function AddTaskForm() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
 
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
@@ -62,7 +69,8 @@ export function AddTaskForm() {
         return;
       }
 
-      const message = response.status === 400 ? await readErrorMessage(response) : null;
+      const message =
+        response.status === 400 ? await readErrorMessage(response) : null;
       setError(message ?? GENERIC_ERROR);
     } catch {
       setError(GENERIC_ERROR);

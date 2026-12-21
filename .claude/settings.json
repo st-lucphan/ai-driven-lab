@@ -1,19 +1,35 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)",
-      "Bash(git add:*)", "Bash(git commit -m:*)",
-      "Bash(git checkout -b feat/:*)", "Bash(git checkout -b fix/:*)", "Bash(git checkout -b chore/:*)",
-      "Bash(git push -u origin feat/:*)", "Bash(git push -u origin fix/:*)", "Bash(git push -u origin chore/:*)",
-      "Bash(pnpm test:*)", "Bash(pnpm lint:*)", "Bash(pnpm build:*)",
-      "Bash(pnpm exec tsc:*)", "Bash(pnpm install --frozen-lockfile:*)"
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m:*)",
+      "Bash(git checkout -b feat/:*)",
+      "Bash(git checkout -b fix/:*)",
+      "Bash(git checkout -b chore/:*)",
+      "Bash(git push -u origin feat/:*)",
+      "Bash(git push -u origin fix/:*)",
+      "Bash(git push -u origin chore/:*)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm build:*)",
+      "Bash(pnpm exec tsc:*)",
+      "Bash(pnpm install --frozen-lockfile:*)"
     ],
     "deny": [
-      "Bash(git push --force:*)", "Bash(git push -f:*)", "Bash(git push --force-with-lease:*)",
-      "Bash(git push origin main:*)", "Bash(git push -u origin main:*)",
-      "Bash(git push origin HEAD:main:*)", "Bash(git push origin HEAD:*)",
-      "Bash(git commit --no-verify:*)", "Bash(git commit -n:*)",
-      "Bash(git reset --hard:*)", "Bash(rm -rf:*)"
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push origin main:*)",
+      "Bash(git push -u origin main:*)",
+      "Bash(git push origin HEAD:main:*)",
+      "Bash(git push origin HEAD:*)",
+      "Bash(git commit --no-verify:*)",
+      "Bash(git commit -n:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(rm -rf:*)"
     ]
   }
 }

@@ -10,7 +10,10 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Request body must be JSON" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Request body must be JSON" },
+      { status: 400 },
+    );
   }
 
   try {
@@ -21,7 +24,10 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     return NextResponse.json({ data: task });
   } catch (error) {
     if (error instanceof ZodError) {
-      return NextResponse.json({ error: error.issues[0]?.message }, { status: 400 });
+      return NextResponse.json(
+        { error: error.issues[0]?.message },
+        { status: 400 },
+      );
     }
     return NextResponse.json({ error: "Internal error" }, { status: 500 });
   }
