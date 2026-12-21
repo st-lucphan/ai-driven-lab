@@ -52,3 +52,6 @@ Thumbs.db
 .data/
 
 .claude/plans/
+
+# Claude Code worktrees (claude --worktree)
+.claude/worktrees/
