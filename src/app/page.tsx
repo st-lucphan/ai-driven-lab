@@ -4,6 +4,7 @@ import { StatusTabs } from "@/components/StatusTabs/StatusTabs";
 import { TaskCount } from "@/components/TaskCount/TaskCount";
 import { TaskList } from "@/components/TaskList/TaskList";
 import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
+import { todayISO } from "@/lib/dueDate";
 import { filterTasks, listTasks, parseQuery, parseStatus, searchTasks } from "@/lib/tasks";
 import styles from "./page.module.css";
 
@@ -29,7 +30,7 @@ export default async function Home({ searchParams }: HomeProps) {
       <AddTaskForm />
       <SearchBox key={query} defaultValue={query} status={status} />
       <StatusTabs active={status} query={query} />
-      <TaskList tasks={visible} status={status} query={query} />
+      <TaskList tasks={visible} status={status} query={query} today={todayISO()} />
     </main>
   );
 }

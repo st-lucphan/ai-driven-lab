@@ -2,7 +2,7 @@
 
 import { useState, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
-import { formatDueDate } from "@/lib/dueDate";
+import { formatDueDate, isOverdue } from "@/lib/dueDate";
 import type { Task } from "@/lib/taskFilters";
 import styles from "./TaskItem.module.css";
 
@@ -10,9 +10,10 @@ const UPDATE_ERROR = "Could not update the task. Please try again.";
 
 export type TaskItemProps = {
   task: Task;
+  today?: string;
 };
 
-export function TaskItem({ task }: TaskItemProps) {
+export function TaskItem({ task, today }: TaskItemProps) {
   const router = useRouter();
   const [done, setDone] = useState(task.done);
   const [saving, setSaving] = useState(false);
@@ -40,6 +41,8 @@ export function TaskItem({ task }: TaskItemProps) {
     }
   }
 
+  const overdue = today !== undefined && isOverdue({ done, dueDate: task.dueDate }, today);
+
   return (
     <li className={styles.item}>
       <label className={styles.label}>
@@ -52,7 +55,12 @@ export function TaskItem({ task }: TaskItemProps) {
         />
         <span className={done ? `${styles.title} ${styles.done}` : styles.title}>{task.title}</span>
       </label>
-      {task.dueDate ? <p className={styles.due}>Due {formatDueDate(task.dueDate)}</p> : null}
+      {task.dueDate ? (
+        <p className={overdue ? `${styles.due} ${styles.dueOverdue}` : styles.due}>
+          Due {formatDueDate(task.dueDate)}
+          {overdue ? <span className={styles.badge}>Overdue</span> : null}
+        </p>
+      ) : null}
       {error ? (
         <p className={styles.error} role="alert">
           {error}
