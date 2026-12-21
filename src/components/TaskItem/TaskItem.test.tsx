@@ -57,6 +57,39 @@ describe("TaskItem", () => {
     expect(screen.queryByText(/^Due /)).not.toBeInTheDocument();
   });
 
+  describe("overdue", () => {
+    const today = "2026-12-21";
+    const overdue = { ...task, dueDate: "2026-12-20" };
+
+    it("shows an Overdue label for an open task due before today", () => {
+      renderInList(<TaskItem task={overdue} today={today} />);
+      expect(screen.getByText("Overdue")).toBeInTheDocument();
+      expect(checkbox()).toBeInTheDocument();
+    });
+
+    it("does not show Overdue when due today", () => {
+      renderInList(<TaskItem task={{ ...task, dueDate: today }} today={today} />);
+      expect(screen.queryByText("Overdue")).not.toBeInTheDocument();
+    });
+
+    it("does not show Overdue when done", () => {
+      renderInList(<TaskItem task={{ ...overdue, done: true }} today={today} />);
+      expect(screen.queryByText("Overdue")).not.toBeInTheDocument();
+    });
+
+    it("does not show Overdue when there is no due date", () => {
+      renderInList(<TaskItem task={task} today={today} />);
+      expect(screen.queryByText("Overdue")).not.toBeInTheDocument();
+    });
+
+    it("removes the Overdue label once the task is checked", async () => {
+      fetchMock.mockResolvedValue(jsonResponse({ data: { ...overdue, done: true } }, 200));
+      renderInList(<TaskItem task={overdue} today={today} />);
+      fireEvent.click(checkbox());
+      await waitFor(() => expect(screen.queryByText("Overdue")).not.toBeInTheDocument());
+    });
+  });
+
   it("renders a checkbox labelled with the title, unchecked when open", () => {
     renderInList(<TaskItem task={task} />);
     expect(checkbox()).not.toBeChecked();

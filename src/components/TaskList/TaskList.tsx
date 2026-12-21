@@ -8,9 +8,10 @@ export type TaskListProps = {
   tasks: Task[];
   status?: TaskStatus;
   query?: string;
+  today?: string;
 };
 
-export function TaskList({ tasks, status = "all", query = "" }: TaskListProps) {
+export function TaskList({ tasks, status = "all", query = "", today }: TaskListProps) {
   if (tasks.length === 0) {
     if (query !== "") {
       return (
@@ -31,7 +32,7 @@ export function TaskList({ tasks, status = "all", query = "" }: TaskListProps) {
   return (
     <ul className={styles.list}>
       {tasks.map((task) => (
-        <TaskItem key={task.id} task={task} />
+        <TaskItem key={task.id} task={task} today={today} />
       ))}
     </ul>
   );

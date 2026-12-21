@@ -22,3 +22,15 @@ export function formatDueDate(value: string): string {
   if (!parts) return value;
   return `${parts.day} ${MONTHS[parts.month - 1]}`;
 }
+
+// Local calendar date as YYYY-MM-DD.
+export function todayISO(now: Date = new Date()): string {
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
+// Open task with a due date strictly before `today`. ISO dates compare correctly as strings.
+export function isOverdue(task: { done: boolean; dueDate?: string }, today: string): boolean {
+  return !task.done && task.dueDate !== undefined && task.dueDate < today;
+}
