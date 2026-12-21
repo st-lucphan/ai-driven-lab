@@ -3,12 +3,15 @@
 Status: Approved (2026-12-16)
 
 ## Context
+
 Tasks have a `done` flag. The Open / Done tabs (FE-11) and the badge already use it, but nothing in the UI can change it: every task stays open forever. FE-13 puts a checkbox on each task and adds `PATCH /api/tasks/:id` to save the change. The page stays server-rendered. Only `TaskItem` becomes a client component: it calls the API, then `router.refresh()`. That is the same pattern `AddTaskForm` uses.
 
 ## Goal
+
 Each task row has a checkbox labelled with the task's title. Ticking it saves `done: true` through `PATCH /api/tasks/:id`, the title is struck through, and the list, tabs and badge update. Unticking it reverts the change.
 
 ## Affected files
+
 - `src/lib/tasks.ts` · modify · add `TaskPatch = z.object({ done: z.boolean() }).strict()` and `updateTask(id: string, input: unknown): Promise<Task | null>`. It parses with `TaskPatch`, reads the tasks with `listTasks()`, returns `null` when no task has that id, and otherwise saves the tasks with `saveTasks()` and returns the updated task
 - `src/lib/tasks.test.ts` · modify · tests for `updateTask`
 - `src/app/api/tasks/[id]/route.ts` · create · `PATCH(request, { params }: { params: Promise<{ id: string }> })`. A thin handler that follows `.claude/rules/api.md`: parse the JSON → `updateTask` → `{ data }` 200; `null` → `{ error: "Task not found" }` 404; a `ZodError`, or a body that is not JSON → `{ error }` 400; anything else → 500
@@ -21,6 +24,7 @@ Each task row has a checkbox labelled with the task's title. Ticking it saves `d
 `page.test.tsx` already mocks `useRouter` with `refresh`, and `li.textContent` stays equal to the title, so it should pass unchanged. If it doesn't, stop and ask before touching it.
 
 ## Component tree / data flow
+
 ```
 Home (Server) → TaskList (Server) → TaskItem{task} (client)
   checkbox change → optimistic setDone → PATCH /api/tasks/:id {done}
@@ -28,9 +32,11 @@ Home (Server) → TaskList (Server) → TaskItem{task} (client)
      └─ error → revert setDone, show role="alert" message
 PATCH route → updateTask(id, body) → TaskPatch.parse → listTasks → saveTasks → Task | null
 ```
+
 On a filtered tab (e.g. `?status=open`), a task you tick leaves the list after the refresh. This is expected.
 
 ## Implementation steps
+
 1. Write the failing tests: `tasks.test.ts`, `route.test.ts`, `TaskItem.test.tsx`, and add the router mock to `TaskList.test.tsx`.
 2. Add `TaskPatch` and `updateTask` to `src/lib/tasks.ts`.
 3. Create `src/app/api/tasks/[id]/route.ts`.
@@ -38,6 +44,7 @@ On a filtered tab (e.g. `?status=open`), a task you tick leaves the list after t
 5. Run `pnpm lint && pnpm exec tsc --noEmit && pnpm test`.
 
 ## Acceptance criteria
+
 - [x] Each task renders a checkbox whose accessible name is the task title. It is checked when `done` is true.
 - [x] Ticking it sends `PATCH /api/tasks/<id>` with body `{"done":true}` and calls `router.refresh()` on success. Unticking it sends `{"done":false}`.
 - [x] The checkbox is disabled while the request is in flight.
@@ -48,17 +55,19 @@ On a filtered tab (e.g. `?status=open`), a task you tick leaves the list after t
 - [x] Body `{"done":"yes"}`, `{}`, `{"done":true,"title":"x"}` or text that is not JSON → 400 `{ error: string }`.
 
 ## Test strategy
-| Acceptance criterion | Test that proves it |
-| --- | --- |
-| Labelled checkbox reflects done | `TaskItem.test.tsx` · "renders a checkbox labelled with the title, checked when done" |
-| PATCH + refresh on tick/untick | `TaskItem.test.tsx` · "marks the task done and refreshes the page"; "marks a done task open again" |
-| Disabled while saving | `TaskItem.test.tsx` · "disables the checkbox while saving" |
-| Revert + alert on failure | `TaskItem.test.tsx` · "reverts and shows an error when the update fails"; "…when the network fails" |
-| Strike-through | `TaskItem.test.tsx` · "styles a done task's title as completed" (checks the class on the title span) |
-| updateTask persists | `tasks.test.ts` · "updates done and persists it"; "returns null for an unknown id"; "rejects a non-boolean or extra field" |
-| Route 200/404/400 | `route.test.ts` · "returns the updated task"; "returns 404 for an unknown id"; "returns 400 for an invalid body"; "returns 400 for a body that is not JSON" |
+
+| Acceptance criterion            | Test that proves it                                                                                                                                         |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Labelled checkbox reflects done | `TaskItem.test.tsx` · "renders a checkbox labelled with the title, checked when done"                                                                       |
+| PATCH + refresh on tick/untick  | `TaskItem.test.tsx` · "marks the task done and refreshes the page"; "marks a done task open again"                                                          |
+| Disabled while saving           | `TaskItem.test.tsx` · "disables the checkbox while saving"                                                                                                  |
+| Revert + alert on failure       | `TaskItem.test.tsx` · "reverts and shows an error when the update fails"; "…when the network fails"                                                         |
+| Strike-through                  | `TaskItem.test.tsx` · "styles a done task's title as completed" (checks the class on the title span)                                                        |
+| updateTask persists             | `tasks.test.ts` · "updates done and persists it"; "returns null for an unknown id"; "rejects a non-boolean or extra field"                                  |
+| Route 200/404/400               | `route.test.ts` · "returns the updated task"; "returns 404 for an unknown id"; "returns 400 for an invalid body"; "returns 400 for a body that is not JSON" |
 
 ## Out of scope
+
 - Editing the title, or deleting tasks (`TaskPatch` accepts only `done`).
 - Bulk actions ("mark all done").
 - Locking `.data/tasks.json` against concurrent writes.

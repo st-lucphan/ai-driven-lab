@@ -58,7 +58,9 @@ describe("updateTask", () => {
     const task = await createTask({ title: "Ship it" });
     await expect(updateTask(task.id, { done: "yes" })).rejects.toThrow();
     await expect(updateTask(task.id, {})).rejects.toThrow();
-    await expect(updateTask(task.id, { done: true, title: "x" })).rejects.toThrow();
+    await expect(
+      updateTask(task.id, { done: true, title: "x" }),
+    ).rejects.toThrow();
     expect((await listTasks())[0]?.done).toBe(false);
   });
 });

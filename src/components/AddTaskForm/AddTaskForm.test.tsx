@@ -1,4 +1,10 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AddTaskForm } from "./AddTaskForm";
 
@@ -15,7 +21,9 @@ function jsonResponse(body: unknown, status: number) {
 }
 
 function submitTitle(title: string) {
-  fireEvent.change(screen.getByLabelText("Title"), { target: { value: title } });
+  fireEvent.change(screen.getByLabelText("Title"), {
+    target: { value: title },
+  });
   fireEvent.click(screen.getByRole("button", { name: "Add task" }));
 }
 
@@ -38,7 +46,9 @@ describe("AddTaskForm", () => {
   });
 
   it("posts the title, clears the input and refreshes the list on success", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ data: { id: "1", title: "Write tests" } }, 201));
+    fetchMock.mockResolvedValue(
+      jsonResponse({ data: { id: "1", title: "Write tests" } }, 201),
+    );
     render(<AddTaskForm />);
 
     submitTitle("Write tests");
@@ -57,13 +67,17 @@ describe("AddTaskForm", () => {
     fetchMock.mockResolvedValue(jsonResponse({ data: {} }, 201));
     render(<AddTaskForm />);
 
-    fireEvent.change(screen.getByLabelText("Due date (optional)"), { target: { value: "2026-12-25" } });
+    fireEvent.change(screen.getByLabelText("Due date (optional)"), {
+      target: { value: "2026-12-25" },
+    });
     submitTitle("Write tests");
 
     await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/tasks",
-      expect.objectContaining({ body: JSON.stringify({ title: "Write tests", dueDate: "2026-12-25" }) }),
+      expect.objectContaining({
+        body: JSON.stringify({ title: "Write tests", dueDate: "2026-12-25" }),
+      }),
     );
     expect(screen.getByLabelText("Due date (optional)")).toHaveValue("");
   });
@@ -75,7 +89,9 @@ describe("AddTaskForm", () => {
     submitTitle("Write tests");
 
     await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
-    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toEqual({ title: "Write tests" });
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toEqual({
+      title: "Write tests",
+    });
   });
 
   it("disables the button and shows Saving… while the request is in flight", async () => {
@@ -85,10 +101,16 @@ describe("AddTaskForm", () => {
 
     submitTitle("Write tests");
 
-    expect(await screen.findByRole("button", { name: "Saving…" })).toBeDisabled();
-    expect(screen.queryByRole("button", { name: "Add task" })).not.toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: "Saving…" }),
+    ).toBeDisabled();
+    expect(
+      screen.queryByRole("button", { name: "Add task" }),
+    ).not.toBeInTheDocument();
     resolve(jsonResponse({ data: {} }, 201));
-    expect(await screen.findByRole("button", { name: "Add task" })).toBeEnabled();
+    expect(
+      await screen.findByRole("button", { name: "Add task" }),
+    ).toBeEnabled();
   });
 
   it("does not send a second request while saving", async () => {
@@ -106,7 +128,9 @@ describe("AddTaskForm", () => {
   });
 
   it("re-enables the button with its normal label after an error", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ error: "Title is required" }, 400));
+    fetchMock.mockResolvedValue(
+      jsonResponse({ error: "Title is required" }, 400),
+    );
     render(<AddTaskForm />);
 
     submitTitle("   ");
@@ -116,14 +140,21 @@ describe("AddTaskForm", () => {
   });
 
   it("shows the API error message on 400 and keeps the input", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ error: "Title is required" }, 400));
+    fetchMock.mockResolvedValue(
+      jsonResponse({ error: "Title is required" }, 400),
+    );
     render(<AddTaskForm />);
 
     submitTitle("   ");
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("Title is required");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Title is required",
+    );
     expect(screen.getByLabelText("Title")).toHaveValue("   ");
-    expect(screen.getByLabelText("Title")).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText("Title")).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
     expect(refresh).not.toHaveBeenCalled();
   });
 
@@ -133,7 +164,9 @@ describe("AddTaskForm", () => {
 
     submitTitle("Write tests");
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(/could not add the task/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /could not add the task/i,
+    );
     expect(refresh).not.toHaveBeenCalled();
   });
 
@@ -143,7 +176,9 @@ describe("AddTaskForm", () => {
 
     submitTitle("Write tests");
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(/could not add the task/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /could not add the task/i,
+    );
   });
 
   it("clears a previous error after a successful submit", async () => {
@@ -185,7 +220,9 @@ describe("AddTaskForm", () => {
   });
 
   it("does not show the toast when adding fails", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ error: "Title is required" }, 400));
+    fetchMock.mockResolvedValue(
+      jsonResponse({ error: "Title is required" }, 400),
+    );
     render(<AddTaskForm />);
 
     submitTitle("   ");
@@ -197,9 +234,13 @@ describe("AddTaskForm", () => {
     render(<AddTaskForm />);
     expect(screen.getByText("0/200")).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Write tests" } });
+    fireEvent.change(screen.getByLabelText("Title"), {
+      target: { value: "Write tests" },
+    });
     expect(screen.getByText("11/200")).toBeInTheDocument();
-    expect(screen.getByLabelText("Title")).toHaveAccessibleDescription("11/200");
+    expect(screen.getByLabelText("Title")).toHaveAccessibleDescription(
+      "11/200",
+    );
   });
 
   it("resets the counter after a task is added", async () => {

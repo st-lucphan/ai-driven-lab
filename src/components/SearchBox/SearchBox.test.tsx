@@ -24,12 +24,16 @@ describe("SearchBox", () => {
   it("renders a labelled search box with the current query", () => {
     render(<SearchBox defaultValue="ship" status="all" />);
     expect(screen.getByRole("search")).toBeInTheDocument();
-    expect(screen.getByRole("searchbox", { name: "Search tasks" })).toHaveValue("ship");
+    expect(screen.getByRole("searchbox", { name: "Search tasks" })).toHaveValue(
+      "ship",
+    );
   });
 
   it("starts empty and does not touch the URL on mount", () => {
     render(<SearchBox defaultValue="" status="all" />);
-    expect(screen.getByRole("searchbox", { name: "Search tasks" })).toHaveValue("");
+    expect(screen.getByRole("searchbox", { name: "Search tasks" })).toHaveValue(
+      "",
+    );
     act(() => {
       vi.advanceTimersByTime(1000);
     });
@@ -60,7 +64,9 @@ describe("SearchBox", () => {
     act(() => {
       vi.advanceTimersByTime(300);
     });
-    expect(replace).toHaveBeenCalledWith("/?status=open&q=ship", { scroll: false });
+    expect(replace).toHaveBeenCalledWith("/?status=open&q=ship", {
+      scroll: false,
+    });
   });
 
   it("removes q from the URL when the box is cleared", () => {

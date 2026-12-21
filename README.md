@@ -4,10 +4,12 @@ Small Task Manager app (Next.js 15 + TypeScript) — starting point for the AI-D
 No AI tooling, hooks or CI is configured yet: you add them level by level.
 
 ## Requirements
+
 - Node.js 18.18+
 - pnpm (via Corepack: `corepack enable`)
 
 ## Run
+
 ```bash
 pnpm install
 pnpm dev        # http://localhost:3000
@@ -17,6 +19,7 @@ pnpm build
 ```
 
 ## API
+
 - `GET /api/tasks` → `{ data: Task[] }`
 - `POST /api/tasks` with `{ "title": "..." }` → `201 { data: Task }`, or `400 { error }`
 

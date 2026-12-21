@@ -3,20 +3,24 @@
 Status: Approved (by Luc Phan, 2026-12-21)
 
 ## Goal
+
 Parallel tasks run as `claude --worktree <name>` sessions inside ONE Dev Container, with worktrees in
 `.claude/worktrees/` as the Claude Code docs describe, replacing the sibling-folder + per-worktree-container setup.
 
 ## Background
+
 The previous setup (sibling worktree folders in ~/lab, one Dev Container per worktree, one ~/.claude volume
 shared by all containers) caused "Text file busy" when two containers installed Claude Code at the same time,
 and would let two sessions write the same .claude.json concurrently. The Claude Code docs place worktrees in
 `.claude/worktrees/` and keep Claude config in a per-project volume with `CLAUDE_CONFIG_DIR`.
 
 References:
+
 - https://code.claude.com/docs/en/worktrees
 - https://code.claude.com/docs/en/devcontainer
 
 ## Affected files
+
 - `.devcontainer/devcontainer.json` · modify · mount only the repo (same path), per-container Claude config volume,
   volume for `.claude/worktrees`
 - `.gitignore` · modify · ignore `.claude/worktrees/`
@@ -27,6 +31,7 @@ References:
 - `docs/plans/LAB-40-worktrees.md` · modify · mark as superseded
 
 ## Design
+
 - `devcontainer.json`
   - `"workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind"`
     `"workspaceFolder": "${localWorkspaceFolder}"`
@@ -53,12 +58,14 @@ References:
   - Worktrees live only inside the container; never run `git worktree prune` on the host.
 
 ## Implementation steps
+
 1. (Manual, done before this task) Remove the old sibling worktrees and any unused task branches.
 2. Update `devcontainer.json`, `.gitignore`, `.worktreeinclude`, `CLAUDE.md`; delete `scripts/wt-*.sh`.
 3. (Manual) Review, merge, Rebuild and Reopen in Container, log in to Claude once.
 4. (Manual) Verify AC1–AC7.
 
 ## Acceptance criteria
+
 - [ ] AC1: In the container, `ls ..` does not show other ~/lab folders (only the repo is mounted)
 - [ ] AC2: `claude -w LAB-98-check` creates `.claude/worktrees/LAB-98-check`; `git status` works there
 - [ ] AC3: In that worktree, after `git branch -m feat/LAB-98-check` and
@@ -70,9 +77,11 @@ References:
 - [ ] AC7: `git status` in the main checkout never shows `.claude/worktrees/`
 
 ## Test strategy
+
 Manual checks AC1–AC7, with a screenshot for each.
 
 ## Risks and mitigations
+
 - Worktrees are not visible on the Mac → push branches to keep work safe.
 - `git worktree prune` on the Mac would drop the container's worktree metadata → never run it on the host.
 - New Claude config volume → log in once after the rebuild.
@@ -80,7 +89,9 @@ Manual checks AC1–AC7, with a screenshot for each.
 - Git also keeps its own metadata in `.git/worktrees/<name>`; that is normal and managed by git.
 
 ## Rollback
+
 Revert the PR and Rebuild Container.
 
 ## Out of scope
+
 CI changes, auth tokens, feature tasks.

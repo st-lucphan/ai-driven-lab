@@ -9,8 +9,18 @@ import {
 } from "./taskFilters";
 
 const sample: Task[] = [
-  { id: "1", title: "Write tests", done: false, createdAt: "2026-12-08T00:00:00.000Z" },
-  { id: "2", title: "Ship it", done: true, createdAt: "2026-12-08T00:00:00.000Z" },
+  {
+    id: "1",
+    title: "Write tests",
+    done: false,
+    createdAt: "2026-12-08T00:00:00.000Z",
+  },
+  {
+    id: "2",
+    title: "Ship it",
+    done: true,
+    createdAt: "2026-12-08T00:00:00.000Z",
+  },
 ];
 
 describe("parseStatus", () => {
@@ -81,6 +91,8 @@ describe("tasksHref", () => {
   it("includes status and query when set", () => {
     expect(tasksHref({ status: "open" })).toBe("/?status=open");
     expect(tasksHref({ status: "all", query: "foo" })).toBe("/?q=foo");
-    expect(tasksHref({ status: "done", query: "foo bar" })).toBe("/?status=done&q=foo+bar");
+    expect(tasksHref({ status: "done", query: "foo bar" })).toBe(
+      "/?status=done&q=foo+bar",
+    );
   });
 });

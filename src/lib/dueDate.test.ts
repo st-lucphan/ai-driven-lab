@@ -8,7 +8,15 @@ describe("DueDate", () => {
   });
 
   it("rejects malformed and impossible dates", () => {
-    for (const value of ["25/12/2026", "2026-2-3", "2026-02-30", "2026-13-01", "2027-02-29", "", 20261225]) {
+    for (const value of [
+      "25/12/2026",
+      "2026-2-3",
+      "2026-02-30",
+      "2026-13-01",
+      "2027-02-29",
+      "",
+      20261225,
+    ]) {
       expect(DueDate.safeParse(value).success, String(value)).toBe(false);
     }
   });
@@ -32,8 +40,12 @@ describe("isOverdue", () => {
   });
 
   it("is false when due today or later", () => {
-    expect(isOverdue({ done: false, dueDate: "2026-12-21" }, today)).toBe(false);
-    expect(isOverdue({ done: false, dueDate: "2027-01-01" }, today)).toBe(false);
+    expect(isOverdue({ done: false, dueDate: "2026-12-21" }, today)).toBe(
+      false,
+    );
+    expect(isOverdue({ done: false, dueDate: "2027-01-01" }, today)).toBe(
+      false,
+    );
   });
 
   it("is false without a due date", () => {

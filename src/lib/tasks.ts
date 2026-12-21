@@ -47,7 +47,10 @@ export async function createTask(input: unknown): Promise<Task> {
   return task;
 }
 
-export async function updateTask(id: string, input: unknown): Promise<Task | null> {
+export async function updateTask(
+  id: string,
+  input: unknown,
+): Promise<Task | null> {
   const patch = TaskPatch.parse(input);
   const tasks = await listTasks();
   const index = tasks.findIndex((task) => task.id === id);

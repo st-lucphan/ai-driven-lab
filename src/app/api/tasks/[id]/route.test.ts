@@ -5,7 +5,12 @@ import { PATCH } from "./route";
 const { updateTask } = vi.hoisted(() => ({ updateTask: vi.fn() }));
 vi.mock("@/lib/tasks", () => ({ updateTask }));
 
-const task = { id: "1", title: "Ship it", done: true, createdAt: "2026-12-08T00:00:00.000Z" };
+const task = {
+  id: "1",
+  title: "Ship it",
+  done: true,
+  createdAt: "2026-12-08T00:00:00.000Z",
+};
 
 function patch(id: string, body: string) {
   return PATCH(
@@ -40,7 +45,14 @@ describe("PATCH /api/tasks/:id", () => {
 
   it("returns 400 for an invalid body", async () => {
     updateTask.mockRejectedValue(
-      new ZodError([{ code: "custom", message: "Invalid input", path: ["done"], input: "yes" }]),
+      new ZodError([
+        {
+          code: "custom",
+          message: "Invalid input",
+          path: ["done"],
+          input: "yes",
+        },
+      ]),
     );
     const response = await patch("1", JSON.stringify({ done: "yes" }));
     expect(response.status).toBe(400);
@@ -50,7 +62,9 @@ describe("PATCH /api/tasks/:id", () => {
   it("returns 400 for a body that is not JSON", async () => {
     const response = await patch("1", "not json");
     expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ error: "Request body must be JSON" });
+    expect(await response.json()).toEqual({
+      error: "Request body must be JSON",
+    });
     expect(updateTask).not.toHaveBeenCalled();
   });
 

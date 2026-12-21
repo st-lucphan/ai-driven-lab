@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { applyTheme, readStoredTheme, storeTheme, systemTheme, type Theme } from "@/lib/theme";
+import {
+  applyTheme,
+  readStoredTheme,
+  storeTheme,
+  systemTheme,
+  type Theme,
+} from "@/lib/theme";
 import styles from "./ThemeToggle.module.css";
 
 export type ThemeToggleProps = {
