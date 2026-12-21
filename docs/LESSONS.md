@@ -14,3 +14,4 @@
 | 2026-12-15 | Context7 MCP 4.x fails on Node 18 (`File is not defined`)                              | Context7 remote over HTTP                             |
 | 2026-12-15 | `npx` ignores pnpm `minimumReleaseAge`                                                 | No npx; remote MCP or pinned `pnpm dlx`               |
 | 2026-12-15 | zsh treats `#` literally, so `pnpm install # comment` tried to install "#"             | `setopt interactivecomments`                          |
+| 2026-12-21 | Bash redirect (>>) bypassed the Edit ask rule on .claude/settings.json                 | guard-bash blocks writes to protected config          |

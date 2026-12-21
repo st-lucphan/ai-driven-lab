@@ -29,7 +29,98 @@
       "Bash(git commit --no-verify:*)",
       "Bash(git commit -n:*)",
       "Bash(git reset --hard:*)",
-      "Bash(rm -rf:*)"
+      "Bash(rm -rf:*)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(**/.env.development)",
+      "Read(**/.env.production)",
+      "Read(**/.env.test)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.p12)",
+      "Read(**/*.pfx)",
+      "Read(**/credentials.json)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.npmrc)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.claude/.claude.json)",
+      "Read(~/.claude.json)",
+      "Read(//proc/**)",
+      "Edit(.claude/settings.local.json)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(**/lefthook-local.*)",
+      "Edit(**/.git)",
+      "Edit(**/.git/config)",
+      "Edit(**/.git/hooks/**)",
+      "Edit(**/.git/info/**)",
+      "Edit(**/.git/worktrees/*/config*)",
+      "Edit(**/.git/worktrees/*/commondir)",
+      "Edit(**/.git/worktrees/*/gitdir)",
+      "Bash(gh pr merge)",
+      "Bash(gh pr merge *)",
+      "Bash(gh auth)",
+      "Bash(gh auth *)",
+      "Bash(git credential*)",
+      "Bash(git-credential*)",
+      "Bash(env)",
+      "Bash(env -0*)",
+      "Bash(printenv)",
+      "Bash(printenv *)",
+      "Bash(export)",
+      "Bash(export -p)",
+      "Bash(set)",
+      "Bash(declare -p*)",
+      "Bash(declare -x*)",
+      "Bash(typeset -p*)",
+      "Bash(compgen -e*)",
+      "Bash(compgen -v*)",
+      "Bash(sudo *)",
+      "Bash(su)",
+      "Bash(su *)"
+    ],
+    "disableBypassPermissionsMode": "disable",
+    "ask": [
+      "Edit(.claude/settings.json)",
+      "Edit(.claude/hooks/**)",
+      "Edit(.mcp.json)",
+      "Edit(lefthook.yml)",
+      "Edit(.github/**)",
+      "Bash(gh release *)",
+      "Bash(gh secret *)",
+      "Bash(gh variable *)",
+      "Bash(gh repo delete *)",
+      "Bash(pnpm publish *)",
+      "Bash(npm publish *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(sftp *)"
+    ]
+  },
+  "disableAllHooks": false,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-bash.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-files.sh"
+          }
+        ]
+      }
     ]
   }
 }
