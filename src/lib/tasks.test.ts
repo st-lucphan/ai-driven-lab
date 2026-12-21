@@ -22,6 +22,23 @@ describe("tasks", () => {
   it("rejects an empty title", async () => {
     await expect(createTask({ title: "   " })).rejects.toThrow();
   });
+
+  it("stores a valid due date", async () => {
+    const task = await createTask({ title: "Ship it", dueDate: "2026-12-25" });
+    expect(task.dueDate).toBe("2026-12-25");
+    expect((await listTasks())[0]?.dueDate).toBe("2026-12-25");
+  });
+
+  it("creates a task without a due date", async () => {
+    const task = await createTask({ title: "Ship it" });
+    expect(task).not.toHaveProperty("dueDate");
+  });
+
+  it("rejects an invalid due date", async () => {
+    for (const dueDate of ["25/12/2026", "2026-02-30", "", 5]) {
+      await expect(createTask({ title: "Ship it", dueDate })).rejects.toThrow();
+    }
+  });
 });
 
 describe("updateTask", () => {
