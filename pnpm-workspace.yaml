@@ -1,2 +1,5 @@
 minimumReleaseAge: 30240
 saveExact: true
+# Hooks are installed by the prepare script, so lefthook's own build script stays off.
+ignoredBuiltDependencies:
+  - lefthook

@@ -1,0 +1,22 @@
+pre-commit:
+  piped: true
+  jobs:
+    - name: prettier
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: eslint
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+      run: pnpm exec eslint --fix --max-warnings 0 --no-warn-ignored {staged_files}
+      stage_fixed: true
+    - name: gitleaks
+      run: |
+        command -v gitleaks >/dev/null 2>&1 || { echo "install gitleaks"; exit 1; }
+        gitleaks git --pre-commit --staged --ignore-gitleaks-allow --redact --no-banner --verbose
+
+pre-push:
+  piped: true
+  jobs:
+    - name: typecheck
+      run: pnpm typecheck
+    - name: test
+      run: pnpm test
