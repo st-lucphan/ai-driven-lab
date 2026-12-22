@@ -41,13 +41,15 @@ git push → `pre-push` → `pnpm typecheck` → `pnpm test`.
 
 ## Test strategy
 
-| Acceptance criterion       | Test that proves it                                                                |
-| -------------------------- | ---------------------------------------------------------------------------------- |
-| Config valid, jobs ordered | `pnpm exec lefthook validate`, `pnpm exec lefthook dump`                           |
-| Hooks installed            | `ls .git/hooks/pre-commit .git/hooks/pre-push`                                     |
-| Jobs pass on the repo      | `pnpm exec lefthook run pre-commit --all-files`, `pnpm exec lefthook run pre-push` |
-| gitleaks missing message   | run the gitleaks snippet with a `PATH` without gitleaks                            |
-| Whole repo healthy         | `pnpm check`                                                                       |
+| Acceptance criterion                                  | Test that proves it                                                                        |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Config valid, jobs ordered                            | `pnpm exec lefthook validate`, `pnpm exec lefthook dump`                                   |
+| Hooks installed                                       | `ls .git/hooks/pre-commit .git/hooks/pre-push`                                             |
+| Jobs pass on the repo                                 | `pnpm exec lefthook run pre-commit --all-files`, `pnpm exec lefthook run pre-push --force` |
+| gitleaks missing message                              | run the gitleaks snippet with a `PATH` without gitleaks                                    |
+| Whole repo healthy                                    | `pnpm check`                                                                               |
+| commit with any/console.log is rejected by eslint     | commit a staged file containing `any` or `console.log`                                     |
+| commit with a fake ghp_ token is rejected by gitleaks | commit a staged file containing a fake `ghp_` token                                        |
 
 ## Out of scope
 
