@@ -1,0 +1,24 @@
+# Owners of the files that configure or can switch off the checks.
+# This is a one-person lab: the ruleset does not require code owner review
+# (decision in the lab plan).
+
+/eslint.config.mjs @st-lucphan
+/tsconfig.json @st-lucphan
+/.prettierrc.json @st-lucphan
+/.prettierignore @st-lucphan
+/vitest.config.* @st-lucphan
+/package.json @st-lucphan
+/pnpm-workspace.yaml @st-lucphan
+/.nvmrc @st-lucphan
+/.gitleaks.toml @st-lucphan
+/.gitleaksignore @st-lucphan
+/.semgrepignore @st-lucphan
+/.claude/ @st-lucphan
+/lefthook.yml @st-lucphan
+/.github/ @st-lucphan
+/.devcontainer/ @st-lucphan
+/.mcp.json @st-lucphan
+/CLAUDE.md @st-lucphan
+/next.config.ts @st-lucphan
+/vitest.setup.ts @st-lucphan
+/.gitignore @st-lucphan

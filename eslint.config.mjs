@@ -16,6 +16,16 @@ const config = [
     },
   },
   eslintConfigPrettier,
+  { linterOptions: { noInlineConfig: true } },
+  {
+    files: ["**/*.{ts,tsx,mts,cts}"],
+    rules: {
+      "@typescript-eslint/ban-ts-comment": [
+        "error",
+        { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true },
+      ],
+    },
+  },
 ];
 
 export default config;
